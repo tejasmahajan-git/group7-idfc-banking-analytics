@@ -1,0 +1,5 @@
+Portfolio,Exp_Return_Pct,Ann_Volatility_Pct,Sharpe_Ratio,Cumulative_Value_100,Max_Drawdown_Pct
+Max Sharpe (Tangency),19.38,18.89,0.668,236.77,-19.33
+Min Volatility (GMV),15.11,17.4,0.481,194.67,-19.34
+Equal Weight (1/N),15.61,18.29,0.484,197.96,-23.03
+Inverse-Vol (Risk Parity),15.51,17.86,0.491,197.75,-21.25
