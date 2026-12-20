@@ -37,48 +37,109 @@ from ml_models import FEATURE_LABELS, TARGET_DEFINITIONS, run_ml_suite
 from portfolio_opt import optimize_portfolio
 
 st.set_page_config(
-    page_title="Group 7 | IDFC First Bank Quantitative & ML Suite",
+    page_title="Group 7 · Banking Analytics",
     page_icon="🏦",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-# Subtle executive styling
+# Product-grade visual system: restrained navy, cool neutrals and accessible states.
 st.markdown(
     """
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+    :root {
+      --ink: #172033; --muted: #667085; --line: #e7ebf1;
+      --surface: #ffffff; --canvas: #f6f8fb; --navy: #17365d;
+      --blue: #2764a5; --radius: 14px;
+    }
+    html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
+    .stApp { background: var(--canvas); color: var(--ink); }
+    [data-testid="stAppViewContainer"] > .main { background: var(--canvas); }
+    [data-testid="stHeader"] { background: rgba(246,248,251,.88); }
+    .block-container { max-width: 1600px; padding: 1.6rem 2.2rem 3rem; }
+    h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; color: var(--ink); letter-spacing: -.025em; }
+    h1 { font-weight: 800; } h2, h3 { font-weight: 700; }
+    p, .stCaption { color: var(--muted); }
+
+    [data-testid="stSidebar"] { background: #fff; border-right: 1px solid var(--line); }
+    [data-testid="stSidebar"] > div:first-child { padding-top: 1.2rem; }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 { font-size: 1.05rem; }
+    [data-testid="stSidebar"] [data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+
     .hero-banner {
-        background: linear-gradient(135deg, #0F2C59 0%, #1B4F72 60%, #2874A6 100%);
-        padding: 1.35rem 1.6rem;
-        border-radius: 12px;
-        color: #FFFFFF;
-        margin-bottom: 1rem;
-        box-shadow: 0 4px 14px rgba(15, 44, 89, 0.16);
+      position: relative; overflow: hidden;
+      background: linear-gradient(115deg, #102b4e 0%, #17436d 58%, #23658e 100%);
+      padding: 1.8rem 2rem; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px; color: #fff; margin: .15rem 0 1.4rem;
+      box-shadow: 0 12px 30px rgba(18,48,79,.12);
     }
-    .hero-banner h1 { margin: 0; font-size: 1.65rem; font-weight: 700; color: #FFFFFF; }
-    .hero-banner p { margin: 0.35rem 0 0 0; font-size: 0.94rem; color: #E2E8F0; }
-    .badge-pill {
-        display: inline-block;
-        background: rgba(255,255,255,0.16);
-        border: 1px solid rgba(255,255,255,0.28);
-        padding: 0.2rem 0.65rem;
-        border-radius: 999px;
-        font-size: 0.78rem;
-        margin-right: 0.4rem;
-        margin-top: 0.45rem;
-        color: #FFFFFF;
+    .hero-banner:after { content: ''; position:absolute; width:280px; height:280px; right:-90px; top:-150px; border:1px solid rgba(255,255,255,.13); border-radius:50%; box-shadow:0 0 0 32px rgba(255,255,255,.035),0 0 0 64px rgba(255,255,255,.025); }
+    .hero-banner h1 { margin:0; font-size:clamp(1.35rem,2.2vw,2rem); line-height:1.2; font-weight:800; color:#fff; max-width:1000px; }
+    .hero-banner p { margin:.55rem 0 .25rem; font-size:.94rem; line-height:1.55; color:#d8e5f2; max-width:1050px; }
+    .badge-pill { display:inline-flex; align-items:center; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.2); padding:.28rem .7rem; border-radius:999px; font-size:.73rem; font-weight:600; margin:.55rem .35rem 0 0; color:#f4f8fc; }
+
+    [data-testid="stMetric"] { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1rem 1.05rem; box-shadow:0 2px 7px rgba(16,24,40,.025); transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+    [data-testid="stMetric"]:hover { transform:translateY(-2px); border-color:#cbd7e5; box-shadow:0 8px 20px rgba(16,24,40,.06); }
+    [data-testid="stMetricLabel"] { color:#667085; font-size:.78rem; font-weight:600; }
+    [data-testid="stMetricValue"] { color:#172033; font-family:'Manrope',sans-serif; font-weight:700; letter-spacing:-.035em; }
+    [data-testid="stMetricDelta"] { font-size:.76rem; }
+
+    .stTabs [data-baseweb="tab-list"] { gap:.3rem; padding:.35rem; background:#edf1f6; border:1px solid #e4e9f0; border-radius:12px; }
+    .stTabs [data-baseweb="tab"] { height:2.55rem; padding:0 .95rem; border-radius:9px; color:#536174; font-weight:600; font-size:.82rem; transition:background .18s ease,color .18s ease; }
+    .stTabs [aria-selected="true"] { background:#fff !important; color:#17365d !important; box-shadow:0 1px 4px rgba(16,24,40,.09); }
+    .stTabs [data-baseweb="tab-highlight"] { background:transparent; }
+    .stTabs [data-baseweb="tab-border"] { background:transparent; }
+
+    [data-testid="stPlotlyChart"], [data-testid="stDataFrame"], [data-testid="stTable"] { background:#fff; border:1px solid var(--line); border-radius:13px; overflow:hidden; box-shadow:0 2px 7px rgba(16,24,40,.025); }
+    [data-testid="stDataFrame"] { padding:.15rem; }
+    [data-testid="stExpander"] { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    [data-testid="stExpander"] summary { font-weight:600; color:#344054; }
+    div[data-testid="stAlert"] { border-radius:12px; border-width:1px; }
+
+    .stButton > button, .stDownloadButton > button { border-radius:9px; font-weight:600; min-height:2.55rem; transition:transform .16s ease,box-shadow .16s ease,background .16s ease; }
+    .stButton > button:hover, .stDownloadButton > button:hover { transform:translateY(-1px); box-shadow:0 5px 13px rgba(16,24,40,.10); }
+    .stButton > button:focus-visible, .stDownloadButton > button:focus-visible, input:focus-visible { outline:3px solid rgba(39,100,165,.28); outline-offset:2px; }
+    [data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-baseweb="textarea"] > div { border-radius:9px; }
+    [data-testid="stSlider"] [role="slider"] { border-color:#2764a5; }
+    hr { border-color:var(--line); }
+
+    @media (max-width: 900px) {
+      .block-container { padding:1rem 1rem 2rem; }
+      .hero-banner { padding:1.35rem; border-radius:14px; }
+      .stTabs [data-baseweb="tab-list"] { overflow-x:auto; flex-wrap:nowrap; }
+      .stTabs [data-baseweb="tab"] { white-space:nowrap; }
     }
-    div[data-testid="stMetric"] {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        padding: 0.75rem 0.95rem;
-        border-radius: 10px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    @media (max-width: 600px) {
+      .block-container { padding:.75rem .7rem 1.5rem; }
+      .hero-banner { padding:1.15rem; }
+      .hero-banner p { font-size:.85rem; }
+      .badge-pill { font-size:.68rem; }
+      [data-testid="stMetric"] { padding:.75rem; }
     }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { transition:none !important; scroll-behavior:auto !important; } }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
+# Consistent Plotly styling across every analytical view.
+def render_chart(fig, **kwargs):
+    fig.update_layout(
+        template="plotly_white",
+        paper_bgcolor="rgba(255,255,255,0)",
+        plot_bgcolor="#ffffff",
+        font=dict(family="DM Sans, sans-serif", color="#344054", size=11),
+        title_font=dict(family="Manrope, sans-serif", size=14, color="#172033"),
+        hoverlabel=dict(bgcolor="#172033", font_color="#ffffff", bordercolor="#172033"),
+        legend=dict(font=dict(size=10), bgcolor="rgba(255,255,255,.78)", bordercolor="#edf0f4", borderwidth=0),
+        xaxis=dict(showgrid=True, gridcolor="#eef1f5", zerolinecolor="#dfe5ec", automargin=True),
+        yaxis=dict(showgrid=True, gridcolor="#eef1f5", zerolinecolor="#dfe5ec", automargin=True),
+    )
+    kwargs.setdefault("use_container_width", True)
+    return st.plotly_chart(fig, **kwargs)
+
 
 BANK_COLORS = {
     "IDFC First Bank": "#9B1B30",
@@ -156,7 +217,7 @@ with st.sidebar:
 
     st.divider()
     with st.expander("👥 Group 7 Team Members", expanded=False):
-        st.dataframe(pd.DataFrame(GROUP_INFO["members"]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(GROUP_INFO["members"]), hide_index=True, use_container_width=True, height=248)
 
 
 # ==================== HEADER ====================
@@ -228,7 +289,7 @@ with tab_hub:
             margin=dict(l=20, r=20, t=45, b=20),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
         )
-        st.plotly_chart(fig_norm, use_container_width=True)
+        render_chart(fig_norm, use_container_width=True)
 
     with c2:
         st.markdown("#### Quick Executive Synthesis")
@@ -304,7 +365,7 @@ with tab_ml:
             height=360,
             margin=dict(l=20, r=20, t=45, b=20),
         )
-        st.plotly_chart(fig_roc, use_container_width=True)
+        render_chart(fig_roc, use_container_width=True)
 
     with c_cm:
         st.markdown("**Out-of-Fold Confusion Matrices**")
@@ -320,7 +381,7 @@ with tab_ml:
                     title=mname,
                 )
                 fig_cm.update_layout(height=300, margin=dict(l=10, r=10, t=40, b=10), coloraxis_showscale=False)
-                st.plotly_chart(fig_cm, use_container_width=True)
+                render_chart(fig_cm, use_container_width=True)
 
     st.markdown("#### 2. Prominent vs Non-Prominent Banking Indicators")
     imp_df = ml_res["importance"]
@@ -334,7 +395,7 @@ with tab_ml:
         title="Consensus Indicator Prominence Score Across Logistic Regression, Decision Tree & Random Forest",
     )
     fig_imp.update_layout(height=420, margin=dict(l=20, r=20, t=45, b=20))
-    st.plotly_chart(fig_imp, use_container_width=True)
+    render_chart(fig_imp, use_container_width=True)
     st.dataframe(imp_df, use_container_width=True, hide_index=True)
 
     col_dt, col_sp = st.columns([1.2, 1.0])
@@ -453,7 +514,7 @@ with tab_port:
                 margin=dict(l=20, r=20, t=45, b=20),
                 legend=dict(orientation="h", yanchor="bottom", y=-0.28, x=0),
             )
-            st.plotly_chart(fig_ef, use_container_width=True)
+            render_chart(fig_ef, use_container_width=True)
 
         with col_wt:
             w_melt = pres["weights"].melt(id_vars="Portfolio", var_name="Bank", value_name="Weight_Pct")
@@ -467,7 +528,7 @@ with tab_port:
                 text_auto=".1f",
             )
             fig_w.update_layout(height=420, margin=dict(l=20, r=20, t=45, b=20), yaxis_title="Weight (%)")
-            st.plotly_chart(fig_w, use_container_width=True)
+            render_chart(fig_w, use_container_width=True)
 
         c_t1, c_t2 = st.columns([1.15, 1.0])
         with c_t1:
@@ -485,7 +546,7 @@ with tab_port:
                 title=f"Portfolio Cumulative Wealth Backtest (Base = 100, {h_item})",
             )
             fig_wl.update_layout(height=300, margin=dict(l=15, r=15, t=40, b=15), yaxis_title="Portfolio Value")
-            st.plotly_chart(fig_wl, use_container_width=True)
+            render_chart(fig_wl, use_container_width=True)
 
             fig_corr = px.imshow(
                 pres["correlation"],
@@ -496,7 +557,7 @@ with tab_port:
                 title=f"Daily Return Correlation ({h_item})",
             )
             fig_corr.update_layout(height=270, margin=dict(l=15, r=15, t=40, b=15))
-            st.plotly_chart(fig_corr, use_container_width=True)
+            render_chart(fig_corr, use_container_width=True)
         st.divider()
 
 
@@ -535,7 +596,7 @@ with tab_ardl:
             height=360,
             margin=dict(l=20, r=20, t=45, b=20),
         )
-        st.plotly_chart(fig_fit, use_container_width=True)
+        render_chart(fig_fit, use_container_width=True)
 
     with c_oos:
         if not ares["oos_series"].empty:
@@ -549,7 +610,7 @@ with tab_ardl:
                 height=360,
                 margin=dict(l=20, r=20, t=45, b=20),
             )
-            st.plotly_chart(fig_oos, use_container_width=True)
+            render_chart(fig_oos, use_container_width=True)
             st.caption(f"OOS Metrics: {ares['oos_metrics']}")
 
     st.markdown("#### 1. Stationarity Tests (ADF & KPSS — Log Levels vs First Differences)")
@@ -650,7 +711,7 @@ with tab_algo:
     fig_bt.add_trace(go.Scatter(x=sig_df.index, y=sig_df["Strategy_Equity"], name="Algo Strategy", line=dict(color="#1B4F72", width=2.5)), row=2, col=1)
     fig_bt.add_trace(go.Scatter(x=sig_df.index, y=sig_df["BuyHold_Equity"], name="Buy & Hold", line=dict(color="#95A5A6", width=2, dash="dash")), row=2, col=1)
     fig_bt.update_layout(height=600, margin=dict(l=20, r=20, t=45, b=20))
-    st.plotly_chart(fig_bt, use_container_width=True)
+    render_chart(fig_bt, use_container_width=True)
 
     with st.expander("🚀 Automated SMA Parameter Grid Optimizer (Marks for Automation)", expanded=False):
         if st.button(f"Run Automated Grid Search on {algo_bank} ({algo_horizon})"):
@@ -658,7 +719,7 @@ with tab_algo:
             st.dataframe(grid_df.head(12), use_container_width=True, hide_index=True)
             piv = grid_df.pivot(index="SMA_Fast", columns="SMA_Slow", values="Sharpe_Ratio")
             fig_hm = px.imshow(piv, text_auto=".2f", color_continuous_scale="RdYlGn", title=f"SMA Sharpe Ratio Heatmap ({algo_bank}, {algo_horizon})")
-            st.plotly_chart(fig_hm, use_container_width=True)
+            render_chart(fig_hm, use_container_width=True)
 
 
 # ==================== TAB 6: REPORTS & DOWNLOADS ====================
