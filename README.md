@@ -3,15 +3,6 @@
 **Assigned Bank:** IDFC First Bank (`IDFCFIRSTB.NS`)  
 **Selected Peer Banks:** HDFC Bank (`HDFCBANK.NS`), Axis Bank (`AXISBANK.NS`), ICICI Bank (`ICICIBANK.NS`)
 
-## Group 7 Members
-| S.No | Roll No. | SAP ID | Name |
-|---|---|---|---|
-| 1 | E041 | 80012500470 | Shubham Bhangale |
-| 2 | E003 | 80012500671 | Anish Panikar |
-| 3 | D056 | 80012500037 | Tejas Mahajan |
-| 4 | E019 | 80012500822 | Ishika Padia |
-| 5 | F023 | 80012500446 | Karishma Narayanan |
-| 6 | E016 | 80012500391 | Harinee Ramesh |
 
 ---
 
