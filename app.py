@@ -43,82 +43,88 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Product-grade visual system: restrained navy, cool neutrals and accessible states.
+# A complete visual system: editorial typography, dark command rail, quiet canvas,
+# high-contrast data surfaces and consistent analytical components.
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
     :root {
-      --ink: #172033; --muted: #667085; --line: #e7ebf1;
-      --surface: #ffffff; --canvas: #f6f8fb; --navy: #17365d;
-      --blue: #2764a5; --radius: 14px;
+      --canvas:#f4f6fa; --surface:#ffffff; --surface-2:#f8fafc;
+      --ink:#111827; --muted:#697586; --line:#e5eaf1;
+      --navy:#101d32; --navy-2:#172b48; --blue:#3978f6;
+      --cyan:#49b7d8; --green:#0e9f6e; --red:#d94a61;
+      --radius:18px; --shadow:0 8px 30px rgba(16,29,50,.055);
     }
-    html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
-    .stApp { background: var(--canvas); color: var(--ink); }
-    [data-testid="stAppViewContainer"] > .main { background: var(--canvas); }
-    [data-testid="stHeader"] { background: rgba(246,248,251,.88); }
-    .block-container { max-width: 1600px; padding: 1.6rem 2.2rem 3rem; }
-    h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; color: var(--ink); letter-spacing: -.025em; }
-    h1 { font-weight: 800; } h2, h3 { font-weight: 700; }
-    p, .stCaption { color: var(--muted); }
+    html, body, [class*="css"] { font-family:'DM Sans',sans-serif; color:var(--ink); }
+    .stApp { background:var(--canvas); }
+    [data-testid="stAppViewContainer"] > .main { background:var(--canvas); }
+    [data-testid="stHeader"] { background:rgba(244,246,250,.88); }
+    .block-container { max-width:1740px; padding:1.25rem 2.4rem 4rem; }
+    h1,h2,h3,h4 { font-family:'Space Grotesk',sans-serif; color:var(--ink); letter-spacing:-.035em; }
+    h1 { font-weight:700; } h2,h3 { font-weight:650; }
+    p, .stCaption { color:var(--muted); }
+    [data-testid="stSidebar"] { background:linear-gradient(180deg,#101d32 0%,#14243b 100%); border-right:1px solid #263b58; }
+    [data-testid="stSidebar"] > div:first-child { padding:1.15rem .9rem 1.5rem; }
+    [data-testid="stSidebar"] * { color:#e7eef8; }
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color:#9aabc2; }
+    [data-testid="stSidebar"] hr { border-color:#2b3e58; }
+    [data-testid="stSidebar"] [data-testid="stExpander"] { background:#192c47; border:1px solid #30445f; border-radius:13px; }
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary { color:#eaf1fa; }
+    [data-testid="stSidebar"] [data-testid="stDataFrame"] { background:#fff; border-radius:10px; }
+    [data-testid="stSidebar"] .stButton > button { background:#2868dc; border:1px solid #3978f6; color:#fff; border-radius:11px; font-weight:650; min-height:2.8rem; }
+    [data-testid="stSidebar"] [data-baseweb="radio"] label { color:#dce7f5; }
 
-    [data-testid="stSidebar"] { background: #fff; border-right: 1px solid var(--line); }
-    [data-testid="stSidebar"] > div:first-child { padding-top: 1.2rem; }
-    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 { font-size: 1.05rem; }
-    [data-testid="stSidebar"] [data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-
-    .hero-banner {
-      position: relative; overflow: hidden;
-      background: linear-gradient(115deg, #102b4e 0%, #17436d 58%, #23658e 100%);
-      padding: 1.8rem 2rem; border: 1px solid rgba(255,255,255,.12);
-      border-radius: 18px; color: #fff; margin: .15rem 0 1.4rem;
-      box-shadow: 0 12px 30px rgba(18,48,79,.12);
-    }
-    .hero-banner:after { content: ''; position:absolute; width:280px; height:280px; right:-90px; top:-150px; border:1px solid rgba(255,255,255,.13); border-radius:50%; box-shadow:0 0 0 32px rgba(255,255,255,.035),0 0 0 64px rgba(255,255,255,.025); }
-    .hero-banner h1 { margin:0; font-size:clamp(1.35rem,2.2vw,2rem); line-height:1.2; font-weight:800; color:#fff; max-width:1000px; }
-    .hero-banner p { margin:.55rem 0 .25rem; font-size:.94rem; line-height:1.55; color:#d8e5f2; max-width:1050px; }
-    .badge-pill { display:inline-flex; align-items:center; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.2); padding:.28rem .7rem; border-radius:999px; font-size:.73rem; font-weight:600; margin:.55rem .35rem 0 0; color:#f4f8fc; }
-
-    [data-testid="stMetric"] { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1rem 1.05rem; box-shadow:0 2px 7px rgba(16,24,40,.025); transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
-    [data-testid="stMetric"]:hover { transform:translateY(-2px); border-color:#cbd7e5; box-shadow:0 8px 20px rgba(16,24,40,.06); }
-    [data-testid="stMetricLabel"] { color:#667085; font-size:.78rem; font-weight:600; }
-    [data-testid="stMetricValue"] { color:#172033; font-family:'Manrope',sans-serif; font-weight:700; letter-spacing:-.035em; }
-    [data-testid="stMetricDelta"] { font-size:.76rem; }
-
-    .stTabs [data-baseweb="tab-list"] { gap:.3rem; padding:.35rem; background:#edf1f6; border:1px solid #e4e9f0; border-radius:12px; }
-    .stTabs [data-baseweb="tab"] { height:2.55rem; padding:0 .95rem; border-radius:9px; color:#536174; font-weight:600; font-size:.82rem; transition:background .18s ease,color .18s ease; }
-    .stTabs [aria-selected="true"] { background:#fff !important; color:#17365d !important; box-shadow:0 1px 4px rgba(16,24,40,.09); }
-    .stTabs [data-baseweb="tab-highlight"] { background:transparent; }
-    .stTabs [data-baseweb="tab-border"] { background:transparent; }
-
-    [data-testid="stPlotlyChart"], [data-testid="stDataFrame"], [data-testid="stTable"] { background:#fff; border:1px solid var(--line); border-radius:13px; overflow:hidden; box-shadow:0 2px 7px rgba(16,24,40,.025); }
-    [data-testid="stDataFrame"] { padding:.15rem; }
-    [data-testid="stExpander"] { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
-    [data-testid="stExpander"] summary { font-weight:600; color:#344054; }
-    div[data-testid="stAlert"] { border-radius:12px; border-width:1px; }
-
-    .stButton > button, .stDownloadButton > button { border-radius:9px; font-weight:600; min-height:2.55rem; transition:transform .16s ease,box-shadow .16s ease,background .16s ease; }
-    .stButton > button:hover, .stDownloadButton > button:hover { transform:translateY(-1px); box-shadow:0 5px 13px rgba(16,24,40,.10); }
-    .stButton > button:focus-visible, .stDownloadButton > button:focus-visible, input:focus-visible { outline:3px solid rgba(39,100,165,.28); outline-offset:2px; }
-    [data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-baseweb="textarea"] > div { border-radius:9px; }
-    [data-testid="stSlider"] [role="slider"] { border-color:#2764a5; }
-    hr { border-color:var(--line); }
-
-    @media (max-width: 900px) {
-      .block-container { padding:1rem 1rem 2rem; }
-      .hero-banner { padding:1.35rem; border-radius:14px; }
-      .stTabs [data-baseweb="tab-list"] { overflow-x:auto; flex-wrap:nowrap; }
-      .stTabs [data-baseweb="tab"] { white-space:nowrap; }
-    }
-    @media (max-width: 600px) {
-      .block-container { padding:.75rem .7rem 1.5rem; }
-      .hero-banner { padding:1.15rem; }
-      .hero-banner p { font-size:.85rem; }
-      .badge-pill { font-size:.68rem; }
-      [data-testid="stMetric"] { padding:.75rem; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { transition:none !important; scroll-behavior:auto !important; } }
+    .brand-lockup { display:flex; align-items:center; gap:11px; padding:.35rem .25rem 1.15rem; }
+    .brand-mark { width:39px;height:39px;display:grid;place-items:center;border-radius:13px;
+      background:linear-gradient(135deg,#3978f6,#4db9d5); color:white;font-size:20px;font-weight:700;
+      box-shadow:0 7px 18px rgba(57,120,246,.28); }
+    .brand-name { color:#f8fbff;font:700 15px 'Space Grotesk',sans-serif; letter-spacing:-.02em; }
+    .brand-sub { color:#8fa4c0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px; }
+    .sidebar-kicker { color:#7f95b2;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:1.1rem 0 .5rem; }
+    .hero-shell { position:relative; overflow:hidden; padding:2rem 2.1rem 1.8rem; margin:.2rem 0 1.25rem;
+      border-radius:24px; color:#fff; background:radial-gradient(circle at 88% 10%,rgba(70,164,219,.25),transparent 27%),
+      linear-gradient(118deg,#101d32 0%,#17385c 58%,#1d5878 100%);
+      box-shadow:0 18px 42px rgba(16,29,50,.15); }
+    .hero-shell:after { content:'';position:absolute;width:360px;height:360px;right:-130px;top:-220px;border:1px solid rgba(255,255,255,.12);
+      border-radius:50%;box-shadow:0 0 0 34px rgba(255,255,255,.025),0 0 0 72px rgba(255,255,255,.018); }
+    .hero-eyebrow { color:#8dc9e9;font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;margin-bottom:.7rem; }
+    .hero-shell h1 { color:#fff;margin:0;max-width:1000px;font-size:clamp(1.65rem,2.5vw,2.55rem);line-height:1.12; }
+    .hero-shell p { color:#c2d3e5;margin:.8rem 0 1.1rem;max-width:900px;font-size:.91rem;line-height:1.65; }
+    .hero-meta { display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1; }
+    .hero-chip { color:#e7f3fc;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.15);
+      border-radius:9px;padding:.38rem .65rem;font-size:11px;font-weight:600; }
+    .section-eyebrow { color:#3978f6;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:1.25rem 0 .2rem; }
+    .page-title { font:700 clamp(1.35rem,2vw,1.8rem) 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:#111827;margin:.1rem 0 .3rem; }
+    .page-description { color:#748094;font-size:.86rem;margin:0 0 1rem; }
+    .stTabs [data-baseweb="tab-list"] { display:flex;gap:5px;background:#e9edf4;padding:5px;border:1px solid #e1e7ef;border-radius:14px; }
+    .stTabs [data-baseweb="tab"] { height:42px;padding:0 15px;border-radius:10px;color:#68758a;font-size:12px;font-weight:650;white-space:nowrap;transition:all .18s ease; }
+    .stTabs [aria-selected="true"] { background:#fff!important;color:#1b3760!important;box-shadow:0 3px 10px rgba(20,35,60,.09); }
+    .stTabs [data-baseweb="tab-highlight"],.stTabs [data-baseweb="tab-border"] { background:transparent; }
+    [data-testid="stMetric"] { background:linear-gradient(180deg,#fff,#fbfcfe);border:1px solid #e6ebf2;border-radius:16px;padding:1.05rem 1.1rem;box-shadow:0 4px 15px rgba(16,29,50,.035);transition:transform .2s,border-color .2s,box-shadow .2s; }
+    [data-testid="stMetric"]:hover { transform:translateY(-3px);border-color:#c9d8ed;box-shadow:0 12px 24px rgba(16,29,50,.075); }
+    [data-testid="stMetricLabel"] { color:#778398;font-size:11px;font-weight:650; }
+    [data-testid="stMetricValue"] { color:#13233b;font:700 clamp(1.3rem,2vw,1.85rem) 'Space Grotesk',sans-serif;letter-spacing:-.045em; }
+    [data-testid="stMetricDelta"] { font-size:11px;font-weight:600; }
+    [data-testid="stPlotlyChart"],[data-testid="stDataFrame"],[data-testid="stTable"] { background:#fff;border:1px solid #e6ebf2;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(16,29,50,.035); }
+    [data-testid="stDataFrame"] { padding:4px; }
+    [data-testid="stExpander"] { background:#fff;border:1px solid #e5eaf1;border-radius:14px;overflow:hidden; }
+    [data-testid="stExpander"] summary { font-weight:650;color:#25354d;padding:.3rem .2rem; }
+    div[data-testid="stAlert"] { border-radius:13px;border:1px solid #e5eaf1; }
+    .stButton > button,.stDownloadButton > button { min-height:2.55rem;border-radius:10px;font-weight:650;border:1px solid #dce3ec;transition:all .18s ease; }
+    .stButton > button:hover,.stDownloadButton > button:hover { transform:translateY(-2px);box-shadow:0 8px 18px rgba(16,29,50,.11);border-color:#a9bfdc; }
+    .stButton > button[kind="primary"] { background:#3978f6;border-color:#3978f6;color:#fff; }
+    [data-baseweb="select"] > div,[data-baseweb="input"] > div,[data-baseweb="textarea"] > div { border-radius:10px!important; }
+    [data-testid="stSlider"] [role="slider"] { border-color:#3978f6; }
+    hr { border-color:#e5eaf1; }
+    .insight-card { background:#fff;border:1px solid #e6ebf2;border-radius:15px;padding:1rem 1.05rem;margin:0 0 .7rem;box-shadow:0 3px 12px rgba(16,29,50,.03); }
+    .insight-label { color:#8793a5;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem; }
+    .insight-copy { color:#26364d;font-size:12px;line-height:1.6; }
+    .download-row { background:#fff;border:1px solid #e6ebf2;border-radius:13px;padding:.85rem 1rem;margin:.4rem 0; }
+    @media(max-width:1100px){.block-container{padding:1rem 1.15rem 3rem}.stTabs [data-baseweb="tab-list"]{overflow-x:auto;flex-wrap:nowrap}.hero-shell{padding:1.6rem}}
+    @media(max-width:650px){.block-container{padding:.65rem .7rem 2rem}.hero-shell{padding:1.25rem;border-radius:17px}.hero-shell p{font-size:.82rem}.hero-chip{font-size:10px}.stTabs [data-baseweb="tab"]{padding:0 10px;height:39px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
     </style>
     """,
     unsafe_allow_html=True,
@@ -130,12 +136,14 @@ def render_chart(fig, **kwargs):
         template="plotly_white",
         paper_bgcolor="rgba(255,255,255,0)",
         plot_bgcolor="#ffffff",
-        font=dict(family="DM Sans, sans-serif", color="#344054", size=11),
-        title_font=dict(family="Manrope, sans-serif", size=14, color="#172033"),
-        hoverlabel=dict(bgcolor="#172033", font_color="#ffffff", bordercolor="#172033"),
-        legend=dict(font=dict(size=10), bgcolor="rgba(255,255,255,.78)", bordercolor="#edf0f4", borderwidth=0),
-        xaxis=dict(showgrid=True, gridcolor="#eef1f5", zerolinecolor="#dfe5ec", automargin=True),
-        yaxis=dict(showgrid=True, gridcolor="#eef1f5", zerolinecolor="#dfe5ec", automargin=True),
+        font=dict(family="DM Sans, sans-serif", color="#536176", size=11),
+        title_font=dict(family="Space Grotesk, sans-serif", size=15, color="#17263d"),
+        hoverlabel=dict(bgcolor="#101d32", font_color="#ffffff", bordercolor="#101d32"),
+        legend=dict(font=dict(size=10, color="#637188"), bgcolor="rgba(255,255,255,.82)", bordercolor="#edf0f4", borderwidth=0),
+        xaxis=dict(showgrid=True, gridcolor="#edf1f6", zerolinecolor="#dfe5ec", automargin=True, linecolor="#e3e8ef", ticks="outside", tickcolor="#d5dce6"),
+        yaxis=dict(showgrid=True, gridcolor="#edf1f6", zerolinecolor="#dfe5ec", automargin=True, linecolor="#e3e8ef", ticks="outside", tickcolor="#d5dce6"),
+        hovermode="x unified",
+        margin=dict(l=28, r=22, t=56, b=30),
     )
     kwargs.setdefault("use_container_width", True)
     return st.plotly_chart(fig, **kwargs)
@@ -186,66 +194,84 @@ def get_algo_results(horizon: str, tc_bps: float, rf: float) -> dict:
 
 # ==================== SIDEBAR ====================
 with st.sidebar:
-    st.markdown("### 🏦 Group 7 Analytics Hub")
-    st.caption("**Assigned Bank:** IDFC First Bank (`IDFCFIRSTB.NS`)")
-    st.caption("**Peer Banks:** HDFC Bank, Axis Bank, ICICI Bank")
-
+    st.markdown(
+        """
+        <div class="brand-lockup">
+          <div class="brand-mark">G7</div>
+          <div><div class="brand-name">Banking Intelligence</div><div class="brand-sub">Quantitative research terminal</div></div>
+        </div>
+        <div class="sidebar-kicker">Research universe</div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown("**IDFC First Bank**")
+    st.caption("Primary institution · IDFCFIRSTB.NS")
+    st.caption("Peer universe: HDFC · Axis · ICICI")
     st.divider()
-    st.markdown("#### ⚡ Live Automation")
-    if st.button("🔄 Refresh Live Market Data (Yahoo Finance)", use_container_width=True, type="primary"):
-        with st.spinner("Fetching latest 5Y/2Y/1Y NSE daily prices..."):
+    st.markdown('<div class="sidebar-kicker">Market data</div>', unsafe_allow_html=True)
+    if st.button("↻  Refresh market data", use_container_width=True, type="primary"):
+        with st.spinner("Refreshing NSE market history…"):
             try:
                 info = refresh_live_stock_data()
                 st.cache_data.clear()
-                st.success(f"Updated {info['rows_5y']} days ({info['start_5y']} -> {info['end_5y']}) via {info['source']}")
+                st.success(f"Updated {info['rows_5y']} observations · {info['source']}")
             except Exception as exc:
                 st.error(f"Live refresh failed: {exc}")
 
     px_5y_meta = get_prices("5Y")
-    st.caption(f"Latest trading date: **{px_5y_meta.index.max().date()}** ({len(px_5y_meta)} days)")
-
+    st.caption(f"Latest available session  **{px_5y_meta.index.max().date()}**")
     st.divider()
+    st.markdown('<div class="sidebar-kicker">Global model settings</div>', unsafe_allow_html=True)
     global_horizon = st.radio(
-        "📅 Primary Stock Horizon",
-        options=["1Y", "5Y", "2Y"],
-        index=1,
+        "Market horizon",
+        options=["1Y", "2Y", "5Y"],
+        index=2,
         horizontal=True,
         help="Applies across Portfolio Optimisation, ARDL & Algorithmic Trading tabs.",
     )
-    rf_pct = st.slider("Risk-Free Rate (% p.a.)", min_value=4.0, max_value=9.0, value=6.75, step=0.25)
+    rf_pct = st.slider("Risk-free rate · % p.a.", min_value=4.0, max_value=9.0, value=6.75, step=0.25)
     rf_rate = rf_pct / 100.0
-
     st.divider()
-    with st.expander("👥 Group 7 Team Members", expanded=False):
+    with st.expander("Group 7 · Research team", expanded=False):
         st.dataframe(pd.DataFrame(GROUP_INFO["members"]), hide_index=True, use_container_width=True, height=248)
+    st.markdown(
+        '<div style="padding:1rem .25rem .2rem;color:#8297b2;font-size:10px;line-height:1.6;">'
+        'FINANCIAL ANALYTICS<br>GROUP 07 · BANKING RESEARCH</div>',
+        unsafe_allow_html=True,
+    )
 
 
 # ==================== HEADER ====================
 st.markdown(
     """
-    <div class="hero-banner">
-        <h1>IDFC First Bank & Peer Banking Quantitative Analytics Platform</h1>
-        <p>Group 7 Integrated Deliverable — Machine Learning Indicator Analysis, Markowitz Portfolio Optimisation, ARDL Cointegration & Algorithmic Trading</p>
-        <span class="badge-pill">Primary: IDFC First Bank (IDFCFIRSTB.NS)</span>
-        <span class="badge-pill">Peers: HDFC Bank • Axis Bank • ICICI Bank</span>
-        <span class="badge-pill">Horizons: 1-Year, 2-Year & 5-Year Daily NSE Data</span>
+    <div class="hero-shell">
+      <div class="hero-eyebrow">Group 07 · Financial analytics research</div>
+      <h1>Banking markets, decoded.</h1>
+      <p>An integrated quantitative research environment for peer-bank intelligence, portfolio construction,
+      econometric relationships and systematic trading — built around IDFC First Bank.</p>
+      <div class="hero-meta">
+        <span class="hero-chip">PRIMARY · IDFC FIRST BANK</span>
+        <span class="hero-chip">PEERS · HDFC / AXIS / ICICI</span>
+        <span class="hero-chip">NSE DAILY DATA · 1Y / 2Y / 5Y</span>
+      </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
 tab_hub, tab_ml, tab_port, tab_ardl, tab_algo, tab_dl = st.tabs([
-    "🏠 Overview & Live Market",
-    "🤖 Part 1: ML Banking Models",
-    "📊 Part 2A: Portfolio Optimisation",
-    "📈 Part 2B: ARDL Econometrics",
-    "⚡ Part 2C: Algorithmic Trading",
-    "📁 Reports & Downloads",
+    "01  Overview",
+    "02  Machine learning",
+    "03  Portfolio lab",
+    "04  ARDL econometrics",
+    "05  Algorithmic trading",
+    "06  Research library",
 ])
 
 
 # ==================== TAB 1: OVERVIEW & LIVE MARKET ====================
 with tab_hub:
+    st.markdown('<div class="section-eyebrow">Market pulse · peer comparison</div><div class="page-title">Overview & live market</div><div class="page-description">A consolidated view of price performance, peer positioning and the key findings across your research workstreams.</div>', unsafe_allow_html=True)
     px_h = get_prices(global_horizon)
     rets_h = px_h[GROUP_INFO["all_4_banks"]].pct_change().dropna()
     cum_h = (px_h[GROUP_INFO["all_4_banks"]] / px_h[GROUP_INFO["all_4_banks"]].iloc[0]) * 100.0
@@ -298,22 +324,21 @@ with tab_hub:
         ml_res_default = get_ml_results(True, "High_ROA_Regime")
         best_ml = ml_res_default["metrics"].sort_values("CV_Accuracy", ascending=False).iloc[0]
 
-        st.info(
-            f"**Part 1 ML Lead Model:** `{best_ml['Model']}` achieved **{best_ml['CV_Accuracy']:.1f}% CV Accuracy** "
-            f"(ROC-AUC `{best_ml['CV_ROC_AUC']:.3f}`) on Group 7's 4 banks. Top drivers: **Bank Scale (Assets)**, "
-            f"**Cost-to-Income Ratio**, **GNPA %**, and **CET1 %**."
+        st.markdown(
+            f'<div class="insight-card"><div class="insight-label">01 · Model signal</div><div class="insight-copy"><b>{best_ml["Model"]}</b> leads with <b>{best_ml["CV_Accuracy"]:.1f}% CV accuracy</b> (ROC-AUC {best_ml["CV_ROC_AUC"]:.3f}). Key drivers include bank scale, cost-to-income, GNPA and CET1.</div></div>',
+            unsafe_allow_html=True,
         )
         msr_5y = port_5y["summary"].loc[port_5y["summary"]["Portfolio"] == "Max Sharpe (Tangency)"].iloc[0]
         msr_1y = port_1y["summary"].loc[port_1y["summary"]["Portfolio"] == "Max Sharpe (Tangency)"].iloc[0]
-        st.success(
-            f"**Part 2A Portfolio:** Max Sharpe reaches **{msr_5y['Sharpe_Ratio']:.3f}** (5Y, {msr_5y['Exp_Return_Pct']:.1f}% p.a.) "
-            f"and **{msr_1y['Sharpe_Ratio']:.3f}** (1Y, {msr_1y['Exp_Return_Pct']:.1f}% p.a.)."
+        st.markdown(
+            f'<div class="insight-card"><div class="insight-label">02 · Portfolio signal</div><div class="insight-copy">Max-Sharpe ratio: <b>{msr_5y["Sharpe_Ratio"]:.3f}</b> over 5Y ({msr_5y["Exp_Return_Pct"]:.1f}% p.a.) and <b>{msr_1y["Sharpe_Ratio"]:.3f}</b> over 1Y ({msr_1y["Exp_Return_Pct"]:.1f}% p.a.).</div></div>',
+            unsafe_allow_html=True,
         )
         algo_1y = get_algo_results("1Y", 10.0, rf_rate)["summary"]
         idfc_best_1y = algo_1y[algo_1y["Bank"] == "IDFC First Bank"].sort_values("Strategy_Return_Pct", ascending=False).iloc[0]
-        st.warning(
-            f"**Part 2C Algo Alpha (IDFC 1Y):** `{idfc_best_1y['Strategy']}` returned **{idfc_best_1y['Strategy_Return_Pct']:+.2f}%** "
-            f"vs Buy & Hold **{idfc_best_1y['BuyHold_Return_Pct']:+.2f}%** (Sharpe `{idfc_best_1y['Sharpe_Ratio']:.3f}`)."
+        st.markdown(
+            f'<div class="insight-card"><div class="insight-label">03 · Strategy signal</div><div class="insight-copy"><b>{idfc_best_1y["Strategy"]}</b> returned <b>{idfc_best_1y["Strategy_Return_Pct"]:+.2f}%</b> versus buy-and-hold {idfc_best_1y["BuyHold_Return_Pct"]:+.2f}% (Sharpe {idfc_best_1y["Sharpe_Ratio"]:.3f}).</div></div>',
+            unsafe_allow_html=True,
         )
 
     with st.expander("🧹 Automated Data Cleaning & Normalization Audit (Excel -> Clean Panel)"):
@@ -324,7 +349,7 @@ with tab_hub:
 
 # ==================== TAB 2: PART 1 ML MODELS ====================
 with tab_ml:
-    st.subheader("Part 1: Machine Learning Classification & Indicator Prominence")
+    st.markdown('<div class="section-eyebrow">Part 01 · Banking fundamentals</div><div class="page-title">Machine learning intelligence</div><div class="page-description">Compare classification models, inspect indicator importance and stress-test bank health assumptions.</div>', unsafe_allow_html=True)
     col_ctrl1, col_ctrl2 = st.columns([1.2, 1.8])
     with col_ctrl1:
         scope_choice = st.radio(
@@ -438,7 +463,7 @@ with tab_ml:
 
 # ==================== TAB 3: PART 2A PORTFOLIO OPTIMISATION ====================
 with tab_port:
-    st.subheader("Part 2A: Markowitz Portfolio Optimisation & Monte Carlo Simulation")
+    st.markdown('<div class="section-eyebrow">Part 02A · Quantitative allocation</div><div class="page-title">Portfolio construction lab</div><div class="page-description">Explore the Markowitz efficient frontier, compare risk-return trade-offs and inspect optimised allocations.</div>', unsafe_allow_html=True)
     p_ctrl1, p_ctrl2, p_ctrl3 = st.columns(3)
     with p_ctrl1:
         port_horizon = st.selectbox("Horizon Mode", ["Compare 1Y vs 5Y", "1Y", "5Y", "2Y"], index=0)
@@ -563,7 +588,7 @@ with tab_port:
 
 # ==================== TAB 4: PART 2B ARDL ECONOMETRICS ====================
 with tab_ardl:
-    st.subheader("Part 2B: ARDL Model, Bounds Testing & Return Spillover Analysis")
+    st.markdown('<div class="section-eyebrow">Part 02B · Time-series econometrics</div><div class="page-title">ARDL research workspace</div><div class="page-description">Investigate stationarity, long-run relationships, short-run dynamics and out-of-sample forecast behaviour.</div>', unsafe_allow_html=True)
     a_c1, a_c2, a_c3, a_c4 = st.columns(4)
     with a_c1:
         ardl_horizon = st.selectbox("ARDL Horizon", ["1Y", "5Y", "2Y"], index=1)
@@ -638,7 +663,7 @@ with tab_ardl:
 
 # ==================== TAB 5: PART 2C ALGORITHMIC TRADING ====================
 with tab_algo:
-    st.subheader("Part 2C: Algorithmic Trading Backtester & Parameter Optimizer")
+    st.markdown('<div class="section-eyebrow">Part 02C · Systematic strategies</div><div class="page-title">Algorithmic trading studio</div><div class="page-description">Evaluate strategy performance, tune signals and compare systematic returns with buy-and-hold.</div>', unsafe_allow_html=True)
     t_c1, t_c2, t_c3, t_c4 = st.columns(4)
     with t_c1:
         algo_horizon = st.selectbox("Backtest Horizon", ["1Y", "5Y", "2Y"], index=0)
@@ -724,8 +749,7 @@ with tab_algo:
 
 # ==================== TAB 6: REPORTS & DOWNLOADS ====================
 with tab_dl:
-    st.subheader("Project Deliverables & Supporting Documents")
-    st.markdown("Download the comprehensive PDF reports, supporting Excel workbook, and cleaned CSV datasets directly from the app.")
+    st.markdown('<div class="section-eyebrow">Research archive · deliverables</div><div class="page-title">Reports & data library</div><div class="page-description">Download the project reports, supporting workbook and source datasets used throughout the analytical platform.</div>', unsafe_allow_html=True)
 
     dl_items = [
         ("📄 Part 1 Comprehensive Report (PDF) — ML Models & Indicator Analysis", REPORTS_DIR / "Part1_ML_Banking_Indicators_Report.pdf", "application/pdf"),
