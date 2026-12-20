@@ -1,0 +1,13 @@
+Feature,Indicator,LogReg_Coef,LogReg_Norm_Pct,DT_Importance_Pct,RF_Gini_Pct,RF_Perm_AUC_Drop,RF_Perm_Norm_Pct,Consensus_Score,Rank,Prominence_Tier
+Log_Total_Assets,Bank Scale (Log10 Total Assets),1.003,17.27,86.96,26.56,0.0187,40.43,42.8,1,Prominent
+Cost_to_Income_Pct,Cost-to-Income Ratio (%),-1.1741,20.21,3.41,17.85,0.0158,34.12,18.9,2,Prominent
+GNPA_Pct,Gross NPA (%),-1.0062,17.32,0.0,13.23,0.0023,4.87,8.86,3,Prominent
+CET1_Pct,Common Equity Tier-1 (CET1 %),0.7086,12.2,0.0,6.12,0.0021,4.51,5.71,4,Prominent
+PB_Ratio,Price-to-Book Multiple (P/B x),0.6012,10.35,0.0,8.68,0.0017,3.61,5.66,5,Moderate
+Deposit_to_Assets_Pct,Deposits / Total Assets (%),0.5766,9.93,0.0,7.49,0.0015,3.25,5.17,6,Moderate
+NNPA_Pct,Net NPA (%),0.3836,6.6,0.0,10.46,0.0011,2.35,4.85,7,Moderate
+LCR_Pct,Liquidity Coverage Ratio (%),-0.0125,0.22,9.63,2.58,0.003,6.5,4.73,8,Moderate
+Loan_to_Deposit_Pct,Loan-to-Deposit Ratio (%),-0.0956,1.65,0.0,2.91,0.0,0.0,1.14,9,Non-Prominent
+Annual_Stock_Return_Pct,Annual Stock Return (%),-0.1948,3.35,0.0,0.79,0.0,0.0,1.04,10,Non-Prominent
+CRAR_Pct,Capital Adequacy (CRAR %),-0.0374,0.64,0.0,2.32,0.0002,0.36,0.83,11,Non-Prominent
+NIM_Pct,Net Interest Margin (NIM %),-0.0155,0.27,0.0,1.02,0.0,0.0,0.32,12,Non-Prominent
