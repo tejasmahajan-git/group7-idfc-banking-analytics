@@ -3,15 +3,6 @@
 **Assigned Bank:** IDFC First Bank (`IDFCFIRSTB.NS`)  
 **Selected Peer Banks:** HDFC Bank (`HDFCBANK.NS`), Axis Bank (`AXISBANK.NS`), ICICI Bank (`ICICIBANK.NS`)
 
-## Group 7 Members
-| S.No | Name |
-|---|---|
-| 1 | Shubham Bhangale |
-| 2 | Anish Panikar |
-| 3 | Tejas Mahajan |
-| 4 | Ishika Padia |
-| 5 | Karishma Narayanan |
-| 6 | Harinee Ramesh |
 
 ---
 
