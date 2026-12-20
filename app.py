@@ -116,6 +116,18 @@ p,.stCaption,[data-testid="stCaptionContainer"]{color:var(--mute);}
 .side-stat b{color:#fff;font-weight:600;}
 .side-stat span{color:#8FA8A3;}
 
+[data-testid="stSidebar"] [data-testid="stExpander"] details,
+[data-testid="stSidebar"] [data-testid="stExpander"] summary{background:transparent!important;border:0;}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary p{color:#F1F7F5!important;font-size:15px;font-weight:650;}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary svg{color:#8FC7BC;}
+.team{display:flex;flex-direction:column;gap:6px;padding:.1rem 0 .3rem;}
+.member{display:flex;align-items:center;gap:12px;padding:.6rem .7rem;border-radius:10px;background:#0E2321;border:1px solid #24504A;}
+.member.me{border-color:#B52A41;box-shadow:inset 3px 0 0 var(--maroon);}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:#1D4A45;color:#F1F7F5;font-weight:700;font-size:14px;}
+.member.me .avatar{background:var(--maroon);}
+.m-name{color:#F4F8F7;font-weight:650;font-size:15px;line-height:1.25;}
+.m-meta{color:#9DB8B3;font-size:13px;margin-top:2px;}
+
 /* ---------- ticker + hero ---------- */
 .tape{overflow:hidden;white-space:nowrap;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:.9rem;}
 .tape-track{display:inline-block;padding:.55rem 0;animation:tape 70s linear infinite;}
@@ -299,6 +311,24 @@ def show_df(df: pd.DataFrame, key: str | None = None, height: int | None = None,
         )
 
 
+def team_html(members) -> str:
+    """Readable member cards in place of a cramped table."""
+    from html import escape
+    rows = []
+    for m in members:
+        name = str(m.get("name") or m.get("Name") or "Member")
+        roll = str(m.get("roll_no") or m.get("Roll") or "")
+        sap = str(m.get("sap_id") or "")
+        initials = "".join(w[0] for w in name.split()[:2]).upper() or "?"
+        meta = " · ".join(p for p in (roll, sap) if p)
+        me = ""
+        rows.append(
+            f'<div class="member{me}"><div class="avatar">{escape(initials)}</div>'
+            f'<div><div class="m-name">{escape(name)}</div><div class="m-meta">{escape(meta)}</div></div></div>'
+        )
+    return f'<div class="team">{"".join(rows)}</div>'
+
+
 def probability_meter(prob: float) -> str:
     color = UP if prob >= 50 else DOWN
     return (
@@ -403,7 +433,7 @@ with st.sidebar:
 
     st.divider()
     with st.expander("Research team", expanded=False):
-        st.dataframe(pd.DataFrame(GROUP_INFO["members"]), hide_index=True, height=248, **FILL)
+        html(team_html(GROUP_INFO["members"]))
     html('<div class="brand-sub" style="padding-top:.8rem">Financial Analytics · Group 07</div>')
 
 
